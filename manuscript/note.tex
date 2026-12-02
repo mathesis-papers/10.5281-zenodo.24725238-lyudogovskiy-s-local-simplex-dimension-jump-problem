@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Lyudogovskiy's local simplex-dimension jump problem},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Integer partitions; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Lyudogovskiy's local simplex-dimension jump problem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Problem~8.4 of F.~B.~Lyudogovskiy's \emph{Simplex Layers and Phase Boundaries
+in the Partition Graph} (arXiv:2603.29988v1, \S8.3, p.~21) asks how much
+the local simplex dimension can change across one edge.
+The sharp uniform bound is two: the number of distinct row lengths in
+the endpoints' common predecessor controls both dimensions. The maximum
+jump is two at $n=11$ and at every $n\geq14$. The corner counts also give
+alternative proofs of S.~Patel's solutions to Lyudogovskiy's Problems~6.1 and~6.2
+(arXiv:2603.23228v1, \S6, p.~12; Conjectures~5.1 and~5.2, p.~9): dimension
+$r$ first occurs at size $1+r(r+1)/2$, and for $r\geq2$ its first layer
+consists exactly of the one-cell extensions of the size-$r(r+1)/2$ staircase.
+\end{abstract}
+
+\section{Introduction}
+In the partition graph $G_n$ the vertices are integer partitions of $n$.
+Two distinct vertices are adjacent if one is obtained from the other by
+moving a unit from one part to another, allowing a new part of size one
+and discarding a part that becomes zero. For a vertex $P$ let $d(P)$ be
+the largest cardinality of a clique through $P$, minus one. Problem~8.4
+of Lyudogovskiy~\cite[\S8.3]{layers} asks for bounds on the change in $d$
+across an edge. The sharp uniform bound is two. This answers the
+boundedness question in~\cite[Problem~6.4(iii)]{stratification} as well.
+
+The star and top capacities of Lyudogovskiy~\cite[Proposition~5.4]{morphology}
+describe cliques through a single vertex; see also~\cite[Theorem~2.1]{layers}.
+We use that description in Young-diagram
+form to compare all the capacities at one endpoint with the capacity of
+a star shared by both endpoints. The star/top dichotomy is also the
+clique dichotomy for Johnson graphs~\cite[Theorem~3.4]{johnson}; we give the set
+argument below.
+
+The pointwise capacity formula gives $|d(P)-s(P)|\leq1$, where
+$s(P)$ counts distinct positive part sizes, not the star capacity denoted
+by $s(\lambda)$ in~\cite{layers}. Combined with the
+bound $|s(P)-s(Q)|\leq2$ for transfers~\cite[Corollary~3.5]{support},
+this already gives $|d(P)-d(Q)|\leq4$. The comparison through a
+common predecessor gives the sharp bound.
+
+\section{Sharp bound}
+
+\begin{theorem}\label{thm:main}
+For every $n\geq1$ and every edge $P\sim Q$ of $G_n$,
+\[
+ |d(P)-d(Q)|\leq 2.
+\]
+For every integer $k\geq4$, the partitions $P=(k,k,k-2,1)$ and
+$Q=(k,k,k-1)$ of $3k-1$ are adjacent and have $d(P)=4$ and $d(Q)=2$.
+\end{theorem}
+
+Identify partitions with their Young diagrams, viewed as sets of cells.
+Adding a unit to a part adds a cell to the first row of its length block
+after sorting; removing a unit deletes a cell from the last row of its
+length block. A transfer therefore gives two different one-cell
+extensions of a common size-$(n-1)$ diagram. Conversely, distinct
+addable cells of a diagram are in distinct rows, so the corresponding
+extensions differ by a transfer. Thus adjacency is equivalent to
+having intersection of size $n-1$.
+
+For a diagram $D$ let $s(D)$ count its distinct positive row lengths.
+The last row of each positive length gives one removable corner.
+The first row of each positive length and a new last row give the
+$s(D)+1$ addable corners. A one-cell change introduces at most one
+positive row length and loses at most one, so it changes $s$ by at most one.
+
+\begin{lemma}\label{lem:capacity}
+For $P$ of size $n\geq1$, the dimension $d(P)$ is the maximum of all
+values $s(X)$ for one-cell predecessors $X$ of $P$ and $s(U)-1$ for
+one-cell successors $U$ of $P$.
+\end{lemma}
+
+\begin{proof}
+All size-$n$ extensions of a fixed $X$ form a clique (a star), with
+dimension $s(X)$. All size-$n$ subdiagrams of a fixed $U$ form a clique
+(a top), with dimension $s(U)-1$. To see that these suffice, let a clique
+contain $A=X\cup\{a\}$ and $B=X\cup\{b\}$, with $a\neq b$. A third
+member containing $X$ is $X\cup\{c\}$ for $c\notin X\cup\{a,b\}$.
+A member not containing $X$ must omit exactly one cell $x$ of $X$ and
+contain both $a$ and $b$ to meet each of $A,B$ in $n-1$ cells. A member
+of the first kind and one of the second meet in just $n-2$ cells, so
+cannot coexist. Thus the clique lies in the star on $A\cap B$ or the
+top under $A\cup B$. An edge alone lies in both, and a singleton is
+contained in a star since every nonempty diagram has a removable corner.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $X=P\cap Q$ for an edge $P\sim Q$. The star on $X$ gives
+$d(Q)\geq s(X)$. Every predecessor $Y$ of $P$ lies two one-cell changes
+from $X$, via $P$, so $s(Y)\leq s(X)+2$. Every successor $U$ of $P$ also
+lies two changes from $X$, giving $s(U)-1\leq s(X)+1$.
+Lemma~\ref{lem:capacity} gives $d(P)\leq s(X)+2\leq d(Q)+2$.
+Interchanging $P$ and $Q$ proves the bound.
+
+For the stated family, moving the last unit of $P$ to its third row
+gives $Q$. The two predecessors of $Q$ are $(k,k,k-2)$ and
+$(k,k-1,k-1)$; each has two distinct positive lengths. Every successor
+of $Q$ has at most three, since $s(Q)=2$. Hence $d(Q)=2$ by
+Lemma~\ref{lem:capacity}. Removing a cell from the second row of $P$
+gives $(k,k-1,k-2,1)$, with four distinct lengths because $k\geq4$.
+The corresponding star gives $d(P)\geq4$, and the bound just proved
+gives $d(P)\leq4$.
+\end{proof}
+
+\section{Maximum jumps and realized layers}
+
+\begin{corollary}\label{cor:eventual}
+The maximum edge jump in $G_n$ is $0$ at $n=2,3$, $1$ at $4\leq n\leq13$
+except $n=11$, and $2$ at $n=11$ and every $n\geq14$.
+There are no edges at $n=1$. Thus $14$ is the least size from which the
+maximum is always two.
+\end{corollary}
+\begin{proof}
+For $n\leq13$, compute the dimension at each vertex by enumerating cliques
+in its neighbor graph. Specifically, start with all neighbors as candidates;
+for each candidate $v$, count $v$ and recurse on the later candidates adjacent
+to $v$. The maximum branch length is the local dimension, since every clique
+through the given vertex is that vertex together with a clique of its neighbors.
+The resulting maxima, in order from $n=2$ to $13$, are
+\[
+0,\ 0,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 2,\ 1,\ 1.
+\]
+The jump at $n=11$ is attained by $k=4$ in Theorem~\ref{thm:main}.
+For $n=14$, use $k=5$. If $n\geq15$, put
+$t=n-11\geq4$. Add the part $t$ to both $(4,4,2,1)$ and $(4,4,3)$ to
+obtain adjacent partitions $P$ and $Q$. In $Q$, the only repeated part
+size is $4$ and size $3$ is present. No removal increases $s(Q)$: a
+removal from a singleton replaces or loses its size, and a removal
+from a $4$ leaves the set of sizes unchanged. Thus all predecessor
+capacities are at most $s(Q)$, one equals $s(Q)$, and all successor
+capacities are at most $s(Q)$ by Lemma~\ref{lem:capacity}. Hence
+$d(Q)=s(Q)$. Removing a cell from the last row of size $4$ in $P$
+gives distinct sizes $4,3,2,1$ and, if $t>4$, also $t$. This gives
+$d(P)\geq s(Q)+2$, with equality by Theorem~\ref{thm:main}.
+\end{proof}
+
+This determines the growth of the maximum in Problems~7.4 and~8.2
+of~\cite{jumps}: it is eventually constant. It does not locate or count
+the edges attaining that maximum.
+
+S.~Patel gave the first proofs of Problems~6.1 and~6.2
+of~\cite[\S6, p.~12]{stratification} (Conjectures~5.1 and~5.2, p.~9),
+posting both on MathDB on 20 August 2026~\cite{patelthreshold,patelfamily}.
+MathDB lists both as
+unverified. We give alternative derivations from the capacity formula.
+
+\begin{corollary}\label{cor:spectrum}
+For $n\geq2$ the realized dimensions are exactly the integers $r\geq1$
+with $T_r+1\leq n$, where $T_r=r(r+1)/2$. For $n=1$ only $0$ occurs.
+Writing $\tau(r)$ for the first size realizing $r$ and $\Delta(n)$ for
+the maximum dimension at size $n$, we have
+\[
+\tau(r)=1+T_r \quad(r\geq0),\qquad
+\Delta(n)=\max\{r\geq0:1+T_r\leq n\}\quad(n\geq1).
+\]
+\end{corollary}
+The same spectrum follows from the explicit witness in Patel's threshold
+argument~\cite{patelthreshold}. Here the proof uses the capacity formula
+directly.
+\begin{proof}
+For $n\geq2$ every partition has a neighbor: if it has multiple parts,
+move a unit from the last part to the first; if it has one part,
+split off a unit. If $r=d(P)\geq1$, a predecessor with $r$ distinct
+sizes has size at least $T_r$. A successor with $r+1$ distinct sizes
+has size at least $T_{r+1}$. The two alternatives of
+Lemma~\ref{lem:capacity} imply $n\geq T_r+1$ or
+$n\geq T_{r+1}-1=T_r+r$, respectively.
+
+Conversely, if $n\geq T_r+1$, the partition
+$(r+n-T_r,r-1,r-2,\ldots,1)$ has $r$ distinct sizes (for $r=1$ the
+tail is empty). Removing a cell from the first row keeps $r$ distinct
+sizes. No predecessor has more, since every size occurs once; every
+successor has at most $r+1$. The capacity formula gives dimension $r$.
+\end{proof}
+
+This answers Problems~8.1 and~8.3 of~\cite{layers}.
+
+\begin{proposition}\label{prop:family}
+Let $L_r(n)$ be the set of partitions of $n$ of local dimension $r$.
+For $r\geq2$, $L_r(\tau(r))$ consists exactly of the $r+1$ one-cell
+extensions of the staircase $\delta_r=(r,r-1,\ldots,1)$.
+\end{proposition}
+\begin{proof}
+For $r\geq2$ at the first size $\tau(r)$, the successor alternative would require
+$n\geq T_r+r$, so a predecessor must be the unique size-$T_r$ diagram
+with $r$ distinct sizes, the staircase $(r,r-1,\ldots,1)$. Conversely,
+its $r+1$ one-cell extensions form a clique, each having dimension
+exactly $r$ by Corollary~\ref{cor:spectrum}. These are precisely the
+members of $L_r(\tau(r))$.
+\end{proof}
+This answers Problem~8.2 of~\cite{layers}. At
+$r=1$ the first set consists of both partitions of $2$; at $r=0$ it is
+the singleton partition of $1$.
+
+\paragraph{Proof and finite-check scope.}
+In the Lean file \texttt{LyudogovskiyDimensionJump.lean}, the declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/e9d90d1f08212410b5c4cc584d3f00cff8c52d20/D5/S3/Combinatorics/Partitions/LyudogovskiyDimensionJump.lean\#L752}{\texttt{result}}
+proves Theorem~\ref{thm:main}. In \texttt{LyudogovskiySimplex.lean},
+\href{https://github.com/the-omega-institute/trureturing/blob/e9d90d1f08212410b5c4cc584d3f00cff8c52d20/D5/S3/Combinatorics/Partitions/LyudogovskiySimplex.lean\#L684}{\texttt{threshold\_result}}
+proves the first sizes and maximum-dimension formula, and
+\href{https://github.com/the-omega-institute/trureturing/blob/e9d90d1f08212410b5c4cc584d3f00cff8c52d20/D5/S3/Combinatorics/Partitions/LyudogovskiySimplex.lean\#L811}{\texttt{first\_occurrence\_result}}
+proves the staircase characterization and count for $r\geq2$.
+The corner-capacity identity, the eventual maximum jump, and the
+all-sizes interval assertion are given here as written proofs.
+The accompanying finite checks compute clique dimensions directly
+and check all edges and realized layers for $1\leq n\leq20$, along
+with members of both equality constructions.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{layers} F. B. Lyudogovskiy,
+\emph{Simplex Layers and Phase Boundaries in the Partition Graph},
+\href{https://arxiv.org/abs/2603.29988v1}{arXiv:2603.29988v1} (2026).
+\bibitem{johnson} P. Shuldiner and R. W. Oldford,
+\emph{The Clique Structure of Johnson Graphs},
+\href{https://arxiv.org/abs/2208.12710v1}{arXiv:2208.12710v1} (2022).
+\bibitem{morphology} F. B. Lyudogovskiy,
+\emph{Local Morphology of the Partition Graph},
+\href{https://arxiv.org/abs/2603.18696v1}{arXiv:2603.18696v1} (2026).
+\bibitem{stratification} F. B. Lyudogovskiy,
+\emph{Simplex Stratification and Phase Boundaries in the Partition Graph},
+\href{https://arxiv.org/abs/2603.23228v1}{arXiv:2603.23228v1} (2026).
+\bibitem{jumps} F. B. Lyudogovskiy,
+\emph{Jump and Gradient Invariants in the Partition Graph},
+\href{https://arxiv.org/abs/2605.28981v1}{arXiv:2605.28981v1} (2026).
+\bibitem{support} F. B. Lyudogovskiy,
+\emph{Support and Support Jumps in the Partition Graph},
+\href{https://arxiv.org/abs/2604.11837v1}{arXiv:2604.11837v1} (2026).
+\bibitem{patelthreshold} S. Patel,
+\emph{Proof of all triangular thresholds and the maximal-dimension formula},
+\href{https://mathdb.com/problems/373810}{MathDB 373810}, Solutions (20 August 2026).
+\bibitem{patelfamily} S. Patel,
+\emph{Proof of the complete staircase first-occurrence family},
+\href{https://mathdb.com/problems/373811}{MathDB 373811}, Solutions (20 August 2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

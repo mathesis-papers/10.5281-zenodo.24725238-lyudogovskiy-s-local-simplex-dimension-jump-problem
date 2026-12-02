@@ -1,0 +1,56 @@
+{
+  "harness_revision": "7f5206515b35c1a57609f388aa4e51fbe54191d6",
+  "initial_files": {
+    ".github/workflows/paper-proof.yml": {
+      "mode": "100644",
+      "sha256": "602397b78364e64bef8965f36c8da451245a8a8bf7336bba6762425d732112b2"
+    },
+    ".github/workflows/paper-publish.yml": {
+      "mode": "100644",
+      "sha256": "d55ccc7877a5cc1c5313605013fbf15360623f673483bd322bead8c0f0288f75"
+    },
+    "lean/.gitignore": {
+      "mode": "100644",
+      "sha256": "a69e5dd24957c94585eb2805f2354cf6ad466526891d8b5cfd2c07a2b75fd9b2"
+    },
+    "lean/PROOF_SUBMISSION.md": {
+      "mode": "100644",
+      "sha256": "71467582762e1e38664ce62f07604ad8daee260bfc13ee4d90762a32567baade"
+    },
+    "lean/PROPOSITION.md": {
+      "mode": "100644",
+      "sha256": "2623c4020d1a73ff67f167aa7faa519804ecfe6a31db0834673bc4ae67ea3711"
+    },
+    "lean/README.md": {
+      "mode": "100644",
+      "sha256": "15ff1a123e6653e7bfd95ec0a206fdaf80130a3d558b2898b1accedc3637fe05"
+    },
+    "lean/environment/lake-manifest.json": {
+      "mode": "100644",
+      "sha256": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+    },
+    "lean/environment/lakefile.toml": {
+      "mode": "100644",
+      "sha256": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b"
+    },
+    "lean/environment/lean-toolchain": {
+      "mode": "100644",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lean/targets.json": {
+      "mode": "100644",
+      "sha256": "8edee2486c6eb5d854231ec8f93feae7426b922e14b864f47ee96897ef5393b8"
+    }
+  },
+  "manuscript": {
+    "repository": "mathesis-papers/10.5281-zenodo.24725238-lyudogovskiy-s-local-simplex-dimension-jump-problem",
+    "sha256": {
+      "pdf": "b98c5d4f6d9c3f079e880bb6be43110ea1327a313cccd7e02dac47501d1388ff",
+      "source": "37ce08c718bc6bfa1621f755fa326171bac050d93368d82560f8dbff8a4f41a3"
+    },
+    "version": 3,
+    "work": "lyudogovskiy-2026-dimension-jump"
+  },
+  "profile": "mathlib",
+  "schema": "mathesis.paper-harness-bootstrap.v1"
+}

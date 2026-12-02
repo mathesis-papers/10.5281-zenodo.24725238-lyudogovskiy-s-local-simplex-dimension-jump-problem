@@ -1,0 +1,6 @@
+n = 1..20: 2713 vertices, 12929 edges; all absolute jumps <= 2.
+Maximum jumps by n (none denotes an edgeless graph):
+none, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2
+k = 4..20: all displayed pairs are edges with endpoint dimensions (4, 2).
+n = 1..20: the realized dimensions agree with the interval formula.
+t = 4..12: all padded pairs are edges with endpoint dimensions (4, 2) for t = 4 and (5, 3) for t > 4.
